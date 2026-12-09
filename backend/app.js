@@ -12,7 +12,9 @@ app.use(cors({
         "http://localhost:5173",
         "https://student-management-fullstack-vdys.vercel.app"
     ],
-    withCredentials:true
+    withCredentials:true,
+     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"]
 }));
 app.use(cookieParser()); //Read cookie
 app.use(express.json()); //read json data from request body 

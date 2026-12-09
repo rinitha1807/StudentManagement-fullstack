@@ -3,6 +3,7 @@ import {createServer} from "node:http";
 import {Server} from "socket.io";
 import socketAuth from "./middleware/socketAuth.js";
 
+
 //dotenv.config();
 
 import app from "./app.js";
@@ -20,7 +21,9 @@ const io = new Server(server,{
         "http://localhost:5173",
         "https://student-management-fullstack-vdys.vercel.app"
     ],
-            withCredentials:true
+            withCredentials:true,
+             methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"]
     }
 });
 
