@@ -8,8 +8,11 @@ import cors from "cors";
  
 const app = express();
 app.use(cors({
-    origin:process.env.CLIENT_URL,
-    credentials:true
+   origin: [
+        "http://localhost:5173",
+        "https://student-management-fullstack-vdys.vercel.app"
+    ],
+    withCredentials:true
 }));
 app.use(cookieParser()); //Read cookie
 app.use(express.json()); //read json data from request body 

@@ -16,8 +16,11 @@ const server = createServer(app);
 //Attach Socket.Io to the HTTP Server
 const io = new Server(server,{
     cors:{
-            origin: process.env.CLIENT_URL,
-            credentials:true
+            origin: [
+        "http://localhost:5173",
+        "https://student-management-fullstack-vdys.vercel.app"
+    ],
+            withCredentials:true
     }
 });
 
