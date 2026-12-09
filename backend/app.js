@@ -8,13 +8,8 @@ import cors from "cors";
  
 const app = express();
 app.use(cors({
-   origin: [
-        "http://localhost:5173",
-        "https://student-management-fullstack-vdys.vercel.app"
-    ],
-    withCredentials:true,
-     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"]
+    origin:process.env.CLIENT_URL,
+    credentials:true
 }));
 app.use(cookieParser()); //Read cookie
 app.use(express.json()); //read json data from request body 
@@ -30,15 +25,15 @@ app.use("/api/students",studentRouter);
 app.get("/api/student",(req,res)=>{
     res.json({
         "message":"student api"
-    })
-})  //simple api
+    });
+}); //simple api
 
-app.get("/health",(req,res) =>{
+app.get("/health",(req,res)=>{
     res.status(200).json({
-        success: true,
-        message: "Backend is running"
-    })
-})
+        success:true,
+        message:"Backend is running"
+    });
+});
 
 /*app.get("/api/test",(req,res,next)=>{
     next(new Error("demo error"))

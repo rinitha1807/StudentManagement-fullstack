@@ -3,7 +3,6 @@ import {createServer} from "node:http";
 import {Server} from "socket.io";
 import socketAuth from "./middleware/socketAuth.js";
 
-
 //dotenv.config();
 
 import app from "./app.js";
@@ -17,13 +16,8 @@ const server = createServer(app);
 //Attach Socket.Io to the HTTP Server
 const io = new Server(server,{
     cors:{
-            origin: [
-        "http://localhost:5173",
-        "https://student-management-fullstack-vdys.vercel.app"
-    ],
-            withCredentials:true,
-             methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"]
+        origin: process.env.CLIENT_URL,
+        credentials:true
     }
 });
 
@@ -45,7 +39,7 @@ io.on("connection",(socket)=>{
 //Start backend
 async function startServer() {
     await connectDB();
-    server.listen(PORT, "0.0.0.0", () => {
+    server.listen(PORT,"0.0.0.0",() => {
         console.log(`Server is running on port ${PORT}`);
     });
 }
