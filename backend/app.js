@@ -28,7 +28,7 @@ app.get("/api/student",(req,res)=>{
     })
 })  //simple api
 
-app.get("/health",(req,req) =>{
+app.get("/health",(req,res) =>{
     res.status(200).json({
         success: true,
         message: "Backend is running"
