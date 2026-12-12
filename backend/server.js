@@ -1,46 +1,47 @@
-import dotenv from "dotenv/config";
-import {createServer} from "node:http";
-import {Server} from "socket.io";
-import socketAuth from "./middleware/socketAuth.js";
+import dns from "node:dns";
 
-//dotenv.config();
+// Fix MongoDB DNS resolution
+dns.setServers(["8.8.8.8", "1.1.1.1"]);
+
+import dotenv from "dotenv/config";
+import { createServer } from "node:http";
+import { Server } from "socket.io";
+import socketAuth from "./middleware/socketAuth.js";
 
 import app from "./app.js";
 import connectDB from "./config/db.js";
 
-const PORT = process.env.PORT || 5000 ;
+const PORT = process.env.PORT || 5000;
 
-// Create http server
+// Create HTTP server
 const server = createServer(app);
 
-//Attach Socket.Io to the HTTP Server
-const io = new Server(server,{
-    cors:{
+// Attach Socket.IO to HTTP server
+const io = new Server(server, {
+    cors: {
         origin: process.env.CLIENT_URL,
-        credentials:true
+        credentials: true
     }
 });
 
-//check JWT before allowing connection
+// Check JWT before allowing connection
 io.use(socketAuth);
 
-//When frontned connects
-//on-> event Listener
-//(socket)->object
-io.on("connection",(socket)=>{
-    console.log("User connected:",socket.id);
+io.on("connection", (socket) => {
+    console.log("User connected:", socket.id);
 
-    //When frontend diconnects
-    socket.on("disconnect",()=>{
-        console.log("User Dissconected");
+    socket.on("disconnect", () => {
+        console.log("User disconnected");
     });
 });
 
-//Start backend
+// Start backend
 async function startServer() {
     await connectDB();
-    server.listen(PORT,"0.0.0.0",() => {
+
+    server.listen(PORT, "0.0.0.0", () => {
         console.log(`Server is running on port ${PORT}`);
     });
 }
+
 startServer();
